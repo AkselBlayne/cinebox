@@ -1,0 +1,54 @@
+# --- JAVA ---
+.metadata
+bin/
+tmp/
+*.tmp
+*.lck
+*.bak
+*.swp
+*~.nib
+*.class
+*.log
+*.ctxt
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+local.properties
+.settings/
+.loadpath
+.recommenders
+
+# External tool builders
+.externalToolBuilders/
+
+# Locally stored "Eclipse launch configurations"
+*.launch
+
+# Annotation Processing
+.apt_generated/
+.apt_generated_tests/
+
+# Scala IDE specific (Scala & Java development for Eclipse)
+.cache-main
+.scala_dependencies
+.worksheet
+
+#---IDE ---
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.history/
+
+# --- System---
+Thumbs.db
+.DS_Store
