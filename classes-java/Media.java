@@ -1,103 +1,76 @@
-import java.util.ArrayList;
-import java.util.List;
-
 public class Media {
-	
-	//ATTRIBUTS
-	private String titre;
-	private String synopsis;
-	private String genre;
-	private int annee;
-	private String realisateur;
-	private double noteMoyenne;
-	private List<Double> notes = new ArrayList<>();
-	
 
-	//GETTERS / SETTERS
-	
-	//Titre
+	private int annee;
+	private String titre;
+	private String realisateur;
+	private String genre;
+	private String synopsis;
+	private double scoreMoyen;
+
+	public int getAnee() {
+		// TODO - implement Media.getAnee
+		throw new UnsupportedOperationException();
+	}
+
+	/**
+	 * 
+	 * @param annee
+	 */
+	public void setAnnee(int annee) {
+		this.annee = annee;
+	}
+
 	public String getTitre() {
 		return this.titre;
 	}
 
+	/**
+	 * 
+	 * @param titre
+	 */
 	public void setTitre(String titre) {
 		this.titre = titre;
 	}
-	
-	//Synopsis
-	public String getSynopsis() {
-		return this.synopsis;
-	}
 
-	public void setSynopsis(String synopsis) {
-		this.synopsis = synopsis;
-	}
-	
-	//Genre
-	public String getGenre() {
-		return this.genre;
-	}
-
-	public void setGenre(String genre) {
-		this.genre = genre;
-	}
-	
-	//Annee
-	public int getAnnee() {
-		return this.annee;
-	}
-
-	public void setAnnee(int annee) {
-		this.annee = annee;
-	}
-	
-	//Realisateur
 	public String getRealisateur() {
 		return this.realisateur;
 	}
 
+	/**
+	 * 
+	 * @param realisateur
+	 */
 	public void setRealisateur(String realisateur) {
 		this.realisateur = realisateur;
 	}
 
-	//Note Moyenne
-	public void actualiserNoteMoyenne() {
-		this.noteMoyenne = calculMoyenneNotes();
+	public String getGenre() {
+		return this.genre;
 	}
-	
-	public double getNoteMoyenne() {
-		actualiserNoteMoyenne();//met à jour la note moyenne
-		return this.noteMoyenne;
+
+	/**
+	 * 
+	 * @param genre
+	 */
+	public void setGenre(String genre) {
+		this.genre = genre;
 	}
-	
-	
-	//METHODES
-	
-	//Ajouter Note
-	public void ajouterNote(double note) {
-		this.notes.add(note);//ajoute une note à la liste des notes 
-		actualiserNoteMoyenne();//met à jour la note moyenne
+
+	public String getSynopsis() {
+		return this.synopsis;
 	}
-	
-	//Moyenne Note
-	public double calculMoyenneNotes() {
-		double moy;
-		
-		if(this.notes.isEmpty()) {
-			moy = 0.0;
-		}
-		
-		else {
-			double somme = 0;
-			
-			for (Double note : this.notes){ // boucle sur chaque note
-				somme += note;
-			}
-			
-			moy = somme / this.notes.size();
-		}
-		
-		return moy;
+
+	/**
+	 * 
+	 * @param synopsis
+	 */
+	public void setSynopsis(String synopsis) {
+		this.synopsis = synopsis;
 	}
-	
+
+	public void calculMoyenneScore() {
+		// TODO - implement Media.calculMoyenneScore
+		throw new UnsupportedOperationException();
+	}
+
 }
