@@ -1,0 +1,56 @@
+package cinebox;
+
+import java.util.ArrayList;
+import java.util.List;
+
+
+public class Serie extends Media {
+
+    private int nbSaisons;
+    private List<Episode> episodes; 
+
+    // constructeur
+    public Serie(String titre, int annee, String realisateur, String genre, String synopsis, int nbSaisons) {
+        this.nbSaisons = nbSaisons;
+        this.episodes = new ArrayList<>();
+    }
+
+    // Methodes
+    public void ajouteEpisode(Episode e) {
+        if (e != null) {
+            this.episodes.add(e);
+        }
+    }
+
+    /**
+     * Retourne le nombre total d'épisodes actuellement dans la série.
+     */
+    public int getNbEpisode() {
+        return this.episodes.size();
+    }
+
+    //Methode héritée de media
+    public void calculMoyenneScore() {
+        
+        System.out.println("Calcul du score pour la série : " + getTitre());
+    }
+
+    //  getters & setters
+    public int getNbSaisons() {
+        return nbSaisons;
+    }
+
+    public void setNbSaisons(int nbSaisons) {
+        this.nbSaisons = nbSaisons;
+    }
+
+    public List<Episode> getEpisodes() {
+        return episodes;
+    }
+
+    // methode toString()
+    
+    public String toString() {
+        return "[SÉRIE] " + getTitre() + " (" + nbSaisons + " saisons, " + getNbEpisode() + " épisodes)";
+    }
+}

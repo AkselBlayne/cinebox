@@ -1,9 +1,7 @@
 package factory;
 import cinebox.*;
-
 import java.util.ArrayList;
 import java.util.List;
-
 
 public class FactoryMedia {
 
@@ -32,10 +30,10 @@ public class FactoryMedia {
 
         // Ajout série et 2 episodes
         
-        Serie s1 = new Serie("Arcane", 2021, "PChristian Linke", "Animation", "Dans la région utopique de Piltover. et le monde souterrain opprimé de Zaun, l'histoire suit l'origine ...", 1);
+        Serie s1 = new Serie("Arcane", 2021, "Christian Linke", "Animation", "Dans la région utopique de Piltover. et le monde souterrain opprimé de Zaun, l'histoire suit l'origine ...", 1);
        
-        s1.ajouterEpisode(new Episode(1, 1, "Welcome to the Playground", 45));
-        s1.ajouterEpisode(new Episode(1, 2, "Some Mysteries...", 40));
+        s1.ajouteEpisode(new Episode(1, 1, "Welcome to the Playground", 45));
+        s1.ajouteEpisode(new Episode(1, 2, "Some Mysteries...", 40));
              
         tousLesMedias.add(s1);
     }
@@ -67,10 +65,11 @@ public class FactoryMedia {
         maListeVus.ajouterMedia(film1);
 
         //Critiques
-        Critique c1 = new Critique(5, "Incroyable !", lea, film1);
-		Critique c2 = new Crtitique(3, "Pas mal", thomas, film1);
         
-		film1.recalculerNoteMoyenne();
+       // Critique c1 = new Critique(5, "Incroyable! ", lea , film1);
+        //Critique c2 = new Critique(3, "Pas mal", thomas , film1);
+        
+		film1.getNoteMoyenne();
     }
 
     //Accesseurs
@@ -89,7 +88,5 @@ public class FactoryMedia {
     
     // print media1
     Media premier = FactoryMedia.getTousLesMedias().get(0);
-    System.out.println("Premier film : " + premier.getTitre());
+	}
 }
-}
-

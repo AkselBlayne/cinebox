@@ -1,0 +1,34 @@
+package cinebox;
+public class Film extends Media {
+
+   //attributs
+    private int dureeFilm; // Durée en minutes
+
+    // constructeur
+    
+    public Film(String titre, int annee, String realisateur, String genre, String synopsis, int dureeFilm) {
+        this.dureeFilm = dureeFilm;
+    }
+
+    //methode abstraite de media
+    
+    public void calculMoyenneScore() {
+     
+        System.out.println("Calcul du score moyen pour le film : " + getTitre());
+    }
+
+    // getter & setter
+    public int getDureeFilm() {
+        return dureeFilm;
+    }
+
+    public void setDureeFilm(int dureeFilm) {
+        this.dureeFilm = dureeFilm;
+    }
+
+    // methode toString()
+    
+    public String toString() {
+        return "[FILM] " + getTitre() + " (" + getAnnee() + ") - " + dureeFilm + " min";
+    }
+}
