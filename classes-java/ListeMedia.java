@@ -1,33 +1,67 @@
+package cinebox;
+
+import java.util.ArrayList;
+import java.util.List;
+
+
 public class ListeMedia {
 
-	private String nomListe;
-	private boolean estDefaultListe;
+    // Attributs
+    private String nomListe;
+    private boolean estDefaultListe; 
+    private List<Media> contenu;     
 
-	/**
-	 * 
-	 * @param m
-	 */
-	public void ajoutMedia(Media m) {
-		// TODO - implement ListeMedia.ajoutMedia
-		throw new UnsupportedOperationException();
-	}
+    // Constructeur
+    
+    public ListeMedia(String nom, boolean estDefault) {
+        this.nomListe = nom;
+        this.estDefaultListe = estDefault;
+        
+        //initialisation de la liste
+        this.contenu = new ArrayList<>();
+    }
 
-	/**
-	 * 
-	 * @param m
-	 */
-	public void suppMedia(Media m) {
-		// TODO - implement ListeMedia.suppMedia
-		throw new UnsupportedOperationException();
-	}
+    // methode ajouter media
+    
+    public void ajouterMedia(Media m) {
+        if (m != null && !this.contenu.contains(m)) {
+            this.contenu.add(m);
+        }
+    }
 
-	/**
-	 * 
-	 * @param newNom
-	 */
-	public void renommerListe(String newNom) {
-		// TODO - implement ListeMedia.renommerListe
-		throw new UnsupportedOperationException();
-	}
+    // methode supprimer media
+   
+    public void supprimerMedia(Media m) {
+        this.contenu.remove(m);
+    }
 
+    //renomme la liste sauf celle par défaut
+    
+    public void renommerListe(String nouveauNom) {
+        if (!this.estDefaultListe) {
+            this.nomListe = nouveauNom;
+        } else {
+            System.out.println("Impossible de renommer la liste par défaut.");
+        }
+    }
+
+    //----getters
+
+    public String getNomListe() {
+        return nomListe;
+    }
+
+    public List<Media> getContenu() {
+        return contenu;
+    }
+
+    public boolean isDefault() {
+        return estDefaultListe;
+    }
+
+    //Methode toString()  
+    
+    public String toString() {
+        return "Liste [" + nomListe + "] contient " + contenu.size() + " médias.";
+    }
 }
