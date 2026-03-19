@@ -35,4 +35,9 @@ public class Episode {
     {
     	return dureeEp; 
     }
+    
+    //toString()
+    public String toString() {
+        return "S" + nbSaison + "E" + nbEp + " : " + titreEp;
+    }
 }

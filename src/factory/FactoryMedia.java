@@ -75,18 +75,4 @@ public class FactoryMedia {
     //Accesseurs
     public static List<Media> getTousLesMedias() { return tousLesMedias; }
     public static List<Utilisateur> getTousLesUtilisateurs() { return tousLesUtilisateurs; }
-	
-	//Main 
-
-	public static void main(String[] args) {
-    
-    FactoryMedia.initDonnees();
-
-   //test affichage données 
-    System.out.println("--- CINEBOX---");
-    System.out.println("Nombre de médias chargés : " + FactoryMedia.getTousLesMedias().size());
-    
-    // print media1
-    Media premier = FactoryMedia.getTousLesMedias().get(0);
-	}
 }

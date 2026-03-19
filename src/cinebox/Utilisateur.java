@@ -14,12 +14,15 @@ public class Utilisateur {
 	private List<ListeMedia> mesListes;
 	private List<Utilisateur> abonnements;
 	
+
 	public Utilisateur(String pseudo, String mail) {
 		this.pseudo = pseudo;
 		this.mail = mail;
 		this.photoProfil = "";
 		this.nbFilmsVus = 0;
 		this.nbSeriesVues = 0;
+		this.abonnements = new ArrayList<>(); 
+		this.mesListes = new ArrayList<>();
 
 		this.mesListes = new ArrayList<ListeMedia>();
 		this.abonnements = new ArrayList<Utilisateur>();

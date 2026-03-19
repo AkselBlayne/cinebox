@@ -1,12 +1,14 @@
-package cinebox;
+	package cinebox;
 public class Film extends Media {
 
    //attributs
     private int dureeFilm; // Durée en minutes
 
     // constructeur
-    
+ 
     public Film(String titre, int annee, String realisateur, String genre, String synopsis, int dureeFilm) {
+        
+        super(titre, annee, realisateur, genre, synopsis);
         this.dureeFilm = dureeFilm;
     }
 

@@ -13,6 +13,17 @@ public class Media {
 	private double noteMoyenne;
 	private List<Double> notes = new ArrayList<>();
 	
+	//Constructeur
+	
+	public Media(String titre, int annee, String realisateur, String genre, String synopsis) {
+	    this.titre = titre;        
+	    this.annee = annee;        
+	    this.realisateur = realisateur;
+	    this.genre = genre;
+	    this.synopsis = synopsis;
+	    this.noteMoyenne = 0.0;
+	}
+	
 
 	//GETTERS / SETTERS
 	

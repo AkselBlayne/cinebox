@@ -10,7 +10,10 @@ public class Serie extends Media {
     private List<Episode> episodes; 
 
     // constructeur
+ 
     public Serie(String titre, int annee, String realisateur, String genre, String synopsis, int nbSaisons) {
+        
+        super(titre, annee, realisateur, genre, synopsis);         
         this.nbSaisons = nbSaisons;
         this.episodes = new ArrayList<>();
     }
