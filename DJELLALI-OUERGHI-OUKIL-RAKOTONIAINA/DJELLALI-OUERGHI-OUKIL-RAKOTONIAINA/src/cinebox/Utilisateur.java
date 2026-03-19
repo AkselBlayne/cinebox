@@ -1,3 +1,9 @@
+package cinebox;
+
+
+import java.util.List;
+import java.util.ArrayList;
+
 public class Utilisateur {
 
 	private String pseudo;
@@ -5,15 +11,28 @@ public class Utilisateur {
 	private String photoProfil;
 	private int nbFilmsVus;
 	private int nbSeriesVues;
+	private List<ListeMedia> mesListes;
+	private List<Utilisateur> abonnements;
+	
+
+	public Utilisateur(String pseudo, String mail) {
+		this.pseudo = pseudo;
+		this.mail = mail;
+		this.photoProfil = "";
+		this.nbFilmsVus = 0;
+		this.nbSeriesVues = 0;
+		this.abonnements = new ArrayList<>(); 
+		this.mesListes = new ArrayList<>();
+
+		this.mesListes = new ArrayList<ListeMedia>();
+		this.abonnements = new ArrayList<Utilisateur>();
+	}
 
 	public String getPseudo() {
 		return this.pseudo;
 	}
 
-	/**
-	 * 
-	 * @param pseudo
-	 */
+	
 	public void setPseudo(String pseudo) {
 		this.pseudo = pseudo;
 	}
@@ -56,10 +75,7 @@ public class Utilisateur {
 		return this.nbFilmsVus;
 	}
 
-	/**
-	 * 
-	 * @param nbFilmsVus
-	 */
+	
 	public void setNbFilmsVus(int nbFilmsVus) {
 		this.nbFilmsVus = nbFilmsVus;
 	}
@@ -68,30 +84,24 @@ public class Utilisateur {
 		return this.nbSeriesVues;
 	}
 
-	/**
-	 * 
-	 * @param nbSeriesVues
-	 */
+	
 	public void setNbSeriesVues(int nbSeriesVues) {
 		this.nbSeriesVues = nbSeriesVues;
 	}
 
-	/**
-	 * 
-	 * @param u
-	 */
+	
 	public void sAbonner(Utilisateur u) {
 		// TODO - implement Utilisateur.sAbonner
-		throw new UnsupportedOperationException();
+		if (u != null && !this.abonnements.contains(u) && u != this) {
+			this.abonnements.add(u);
+		}
 	}
 
-	/**
-	 * 
-	 * @param u
-	 */
+	
 	public void seDesabonner(Utilisateur u) {
 		// TODO - implement Utilisateur.seDesabonner
-		throw new UnsupportedOperationException();
+		this.abonnements.remove(u);
 	}
 
 }
+//test
