@@ -4,8 +4,6 @@ import cinebox.*;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.print.attribute.standard.Media;
-
 
 public class FactoryMedia {
 
@@ -16,7 +14,7 @@ public class FactoryMedia {
     	
     	//initialisation des données dans l'ordre d'existence
        
-    	//creerCatalogue();      
+    	creerCatalogue();      
         creerUtilisateurs();  
         interactions(); 
     }
