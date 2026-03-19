@@ -2,52 +2,38 @@ public class Critique {
 
 	private String commentaire;
 	private int nbEtoiles;
-
+	private Utilisateur auteur;
+	
+	
 	public String getCommentaire() {
 		return this.commentaire;
 	}
 
-	/**
-	 * 
-	 * @param commentaire
-	 */
 	public void setCommentaire(String commentaire) {
 		this.commentaire = commentaire;
 	}
-
+	
+	
 	public Utilisateur getAuteur() {
-		// TODO - implement Critique.getAuteur
-		throw new UnsupportedOperationException();
+		return this.auteur;
 	}
-
-	/**
-	 * 
-	 * @param auteur
-	 */
+	
 	public void setAuteur(Utilisateur auteur) {
-		// TODO - implement Critique.setAuteur
-		throw new UnsupportedOperationException();
+		this.auteur= auteur;
 	}
 
 	public int getNbEtoiles() {
 		return this.nbEtoiles;
 	}
 
-	/**
-	 * 
-	 * @param nbEtoiles
-	 */
 	public void setNbEtoiles(int nbEtoiles) {
-		this.nbEtoiles = nbEtoiles;
+		if(nbEtoiles >=1 && nbEtoiles<=5) {
+			this.nbEtoiles = nbEtoiles;
+		}
 	}
-
-	/**
-	 * 
-	 * @param texte
-	 */
+	
 	public void editCommentaire(String texte) {
-		// TODO - implement Critique.editCommentaire
-		throw new UnsupportedOperationException();
+		this.commentaire=texte;
 	}
 
 }
