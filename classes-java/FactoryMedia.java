@@ -32,7 +32,7 @@ public class FactoryMedia {
 
         // Ajout série et 2 episodes
         
-        Serie s1 = new Serie("Arcane", 2021, "Pascal Charrue", "Animation", "L'origine de deux soeurs...", 1);
+        Serie s1 = new Serie("Arcane", 2021, "PChristian Linke", "Animation", "Dans la région utopique de Piltover. et le monde souterrain opprimé de Zaun, l'histoire suit l'origine ...", 1);
        
         s1.ajouterEpisode(new Episode(1, 1, "Welcome to the Playground", 45));
         s1.ajouterEpisode(new Episode(1, 2, "Some Mysteries...", 40));
@@ -60,7 +60,7 @@ public class FactoryMedia {
         Media film1 = tousLesMedias.get(0);
 
         // abonnement
-        thomas.sAbonner(lea); // Je suis Léa
+        thomas.sAbonner(lea); 
         
         // ajout de medias dans une liste
         ListeMedia maListeVus = thomas.getMesListes().get(0); 
@@ -91,6 +91,5 @@ public class FactoryMedia {
     Media premier = FactoryMedia.getTousLesMedias().get(0);
     System.out.println("Premier film : " + premier.getTitre());
 }
-
-
 }
+
