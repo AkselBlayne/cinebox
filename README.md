@@ -7,13 +7,15 @@ Leila Djellali :
 - Classe Film : calculMoyenneScore
 - Classe Série : ajouteEpisode, calculMoyenneScore
 
-
-Anjaratiana Rakotoniaina :
-- Classe Media : actualiserNoteMoyenne, ajouterNote, calculMoyenneNotes
-
 Soulaiman Ouerghi
 - Classe utilisateur : s'abonner, se désabonner
 - Classe critique : editCommentaire
+
+Celia Oukil :
+- Classe Media: actualiserNoteMoyenne, ajouterNote, calculMoyenneNotes
+
+Anjaratiana Rakotoniaina :
+- Classe ListeMedia : ajouterMedia, supprimerMedia,  renommerListe, isDefault
 
 
 II) Comment ouvrir le projet sur Eclipse ?
