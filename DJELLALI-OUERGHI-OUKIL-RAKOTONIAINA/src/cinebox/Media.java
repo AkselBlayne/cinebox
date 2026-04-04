@@ -28,6 +28,11 @@ public class Media {
 	//GETTERS / SETTERS
 	
 	//Titre
+	
+	public List<Double> getNotes() {
+	    return this.notes;
+	}
+	
 	public String getTitre() {
 		return this.titre;
 	}
@@ -89,6 +94,11 @@ public class Media {
 	public void ajouterNote(double note) {
 		this.notes.add(note);//ajoute une note à la liste des notes 
 		actualiserNoteMoyenne();//met à jour la note moyenne
+		   
+			if (note < 0 || note > 5) { // ajout de la condition pour test
+		        throw new IllegalArgumentException("Note invalide");  
+		   
+		}
 	}
 	
 	//Moyenne Note

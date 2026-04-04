@@ -50,13 +50,11 @@ public class Utilisateur {
 	}
 
 	public List<ListeMedia> getMesListes() {
-		// TODO - implement Utilisateur.getMesListes
-		throw new UnsupportedOperationException();
+		return this.mesListes;
 	}
 
 	public List<Utilisateur> getAbonnements() {
-		// TODO - implement Utilisateur.getAbonnements
-		throw new UnsupportedOperationException();
+		return this.abonnements;
 	}
 
 	public String getPhotoProfil() {
