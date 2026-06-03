@@ -22,8 +22,13 @@ public class FactoryMedia {
     private static void creerCatalogue() {
         // Ajout de Films
       
-    	Film f1 = new Film("Inception", 2010, "Christopher Nolan", "SF", "Dom Cobb est un voleur experimenté dans l'art peirilleux de l'extraction...", 148);
-        Film f2 = new Film("Parasite", 2019, "Bong Joon-ho", "Thriller", "Les quatre membres de la famille Ki-Taek sont proches, mais sont au chômage et ont un avenir sombre...", 132);
+    	Film f1 = new Film("Inception", 2010, "Christopher Nolan", "SF", "Dom Cobb est un voleur expérimenté dans l'art périlleux de l'extraction : sa spécialité consiste à s'approprier les secrets les plus précieux d'un individu, enfouis au plus profond de son subconscient, pendant qu'il rêve et que son esprit est particulièrement vulnérable. Très recherché pour ses talents dans l'univers trouble de l'espionnage industriel, Cobb est aussi devenu un fugitif traqué dans le monde entier. "
+    			+ "Cependant, une ultime mission pourrait lui permettre de retrouver sa vie d'avant.", 148);
+    	
+        Film f2 = new Film("Parasite", 2019, "Bong Joon-ho", "Thriller", "Les quatre membres de la famille Ki-taek sont proches, mais sont au chômage et ont un avenir sombre."
+        		+ "Le fils, Ki-woo, est recommandé par son ami pour un emploi de tuteur bien rémunéré, faisant naître l'espoir d'un revenu régulier. Portant les attentes de toute sa famille,"
+        		+ " il passe une entrevue. En arrivant chez M. Park, propriétaire d'une société informatique internationale, Ki-woo rencontre Yeon-kyo, la belle demoiselle de la maison."
+        		+ " Une série d'incidents imparables les attend..", 132);
         
         tousLesMedias.add(f1);
         tousLesMedias.add(f2);

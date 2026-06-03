@@ -1,39 +1,37 @@
 package main;
 
-import cinebox.Media;
-import cinebox.Serie;
-import cinebox.Utilisateur;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 import factory.FactoryMedia;
+import vues.VuePrincipale;
 
+/**
+ * Point d'entrée principal de l'application CineBox.
+ */
 public class Main {
 
     public static void main(String[] args) {
-  
-        System.out.println("Initialisation des donnees..");
+        // 1. Activer le style moderne du système
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception e) {
+            System.out.println("[INFO] Look and Feel système non appliqué, utilisation de Swing standard.");
+        }
+
+// Initialise FactoryMedia
+        System.out.println("[Initialisation des données FactoryMedia...]");
         FactoryMedia.initDonnees();
-        
-    
-        System.out.println("--Affichage Catalogue--");
 
-        for (Media m : FactoryMedia.getTousLesMedias()) {
-            
-            System.out.println(m);
-            
-            if (m instanceof Serie) {
-                Serie s = (Serie) m;
-                System.out.println("   -> Episodes : " + s.getEpisodes());
+// Lance l'interface
+        SwingUtilities.invokeLater(() -> {
+            try {
+                VuePrincipale frame = new VuePrincipale();
+                frame.setVisible(true);
+                System.out.println("Démarrage de Cinebox...");
+            } catch (Exception e) {
+                System.err.println("[ERREUR] Impossible de lancer l'application : " + e.getMessage());  
             }
-        }
-
-        // Affichage utilisateurs
-        System.out.println("--Affichage Utilisateurs--");
-       
-
-        for (Utilisateur u : FactoryMedia.getTousLesUtilisateurs()) {
-            System.out.println("Profil : " + u.getPseudo() + " (" + u.getMail() + ")");
-           //Methodes getAbonnements manquantes 
-            // System.out.println("   Abonnements : " + u.getAbonnements().size() + " personne(s) suivie(s)");
-        }
- 
+        });
     }
 }
+

@@ -44,6 +44,7 @@ public class ListeMediaTest {
 
         liste.ajouterMedia(media1);
         liste.ajouterMedia(media1);
+        liste.ajouterMedia(media2);
 
         assert(liste.getContenu().size() == 1) : "Doublon ajouté";
         System.out.println("ajouterMedia_Doublon passed.");

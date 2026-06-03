@@ -2,7 +2,6 @@ package cineboxtest;
 import cinebox.Film;
 import cinebox.Media;
 
-import java.util.List;
 
 public class MediaTest {
 

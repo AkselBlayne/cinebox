@@ -1,0 +1,139 @@
+package vues;
+
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import cinebox.Media;
+import cinebox.Film;
+import cinebox.Serie;
+import factory.FactoryMedia;
+
+/**
+ * Grille d'affiches de films avec barre de recherche 
+ * author{Oukil Celia}
+ */
+public class VueCatalogueMedia extends JPanel {
+
+    private JTextField tfRecherche;
+    private JComboBox<String> comboType;
+    private JPanel panelGrille;
+    private VuePrincipale parent;
+
+    public VueCatalogueMedia(VuePrincipale parent) {
+        this.parent = parent;
+
+        setLayout(new BorderLayout(20, 20));
+        setBackground(VuePrincipale.BACKGROUND);
+        setBorder(new EmptyBorder(25, 25, 25, 25));
+
+        // --- 1.Recherche
+        JPanel panelNord = new JPanel(new BorderLayout());
+        panelNord.setOpaque(false);
+
+        JLabel lblTitre = new JLabel("Catalogue de Médias");
+        lblTitre.setFont(new Font("Arial", Font.BOLD, 24));
+        lblTitre.setForeground(new Color(40, 40, 40));
+        panelNord.add(lblTitre, BorderLayout.WEST);
+
+        JPanel panelFiltres = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
+        panelFiltres.setOpaque(false);
+
+        tfRecherche = new JTextField(" Rechercher un titre...", 22);
+        tfRecherche.setFont(new Font("Arial", Font.PLAIN, 14));
+        tfRecherche.setPreferredSize(new Dimension(200, 32));
+        tfRecherche.setBorder(BorderFactory.createLineBorder(new Color(220, 210, 215), 1));
+
+        String[] types = {"Tous les médias", "Films", "Séries"};
+        comboType = new JComboBox<>(types);
+        comboType.setFont(new Font("Arial", Font.PLAIN, 13));
+        comboType.setPreferredSize(new Dimension(130, 32));
+
+        panelFiltres.add(tfRecherche);
+        panelFiltres.add(comboType);
+        panelNord.add(panelFiltres, BorderLayout.EAST);
+
+        add(panelNord, BorderLayout.NORTH);
+
+        // --- 2. Grille de cartes
+        panelGrille = new JPanel(new GridLayout(0, 4, 25, 25));
+        panelGrille.setBackground(VuePrincipale.BACKGROUND);
+
+        JScrollPane scrollPane = new JScrollPane(panelGrille);
+        scrollPane.setBorder(null);
+        scrollPane.setOpaque(false);
+        scrollPane.getViewport().setOpaque(false);
+
+        add(scrollPane, BorderLayout.CENTER);
+
+        chargerCartesMedias();
+    }
+
+    public void chargerCartesMedias() {
+        panelGrille.removeAll();
+
+        for (Media m : FactoryMedia.getTousLesMedias()) {
+            JPanel card = creerCarteMedia(m);
+            panelGrille.add(card);
+        }
+
+        panelGrille.revalidate();
+        panelGrille.repaint();
+    }
+
+    private JPanel creerCarteMedia(Media m) {
+        JPanel card = new JPanel();
+        card.setLayout(new BorderLayout(5, 5));
+        card.setBackground(Color.WHITE); // Cartes blanches comme sur Penpot
+        card.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(new Color(230, 220, 225), 1),
+            BorderFactory.createEmptyBorder(10, 10, 10, 10)
+        ));
+        card.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        int w = 180;
+        int h = 250;
+
+        // Affiche
+        JLabel lblImg = new JLabel();
+        lblImg.setPreferredSize(new Dimension(w, h));
+        lblImg.setOpaque(true);
+        lblImg.setBackground(VuePrincipale.ROSE);
+        lblImg.setForeground(Color.WHITE);
+        lblImg.setHorizontalAlignment(SwingConstants.CENTER);
+        lblImg.setText("<html><center><b>" + m.getTitre() + "</b></center></html>");
+        lblImg.setFont(new Font("Arial", Font.BOLD, 14));
+
+        // infos texte
+        JPanel textPanel = new JPanel(new GridLayout(2, 1, 2, 2));
+        textPanel.setOpaque(false);
+
+        JLabel lblTitle = new JLabel(m.getTitre());
+        lblTitle.setFont(new Font("Arial", Font.BOLD, 14));
+        lblTitle.setForeground(new Color(50, 50, 50));
+        lblTitle.setHorizontalAlignment(SwingConstants.CENTER);
+
+        String typeLabel = (m instanceof Film) ? "Film" : "Série";
+        JLabel lblMeta = new JLabel(String.format("★ %.1f  |  %s", m.getNoteMoyenne(), typeLabel));
+        lblMeta.setFont(new Font("Arial", Font.PLAIN, 12));
+        lblMeta.setForeground(new Color(130, 120, 125));
+        lblMeta.setHorizontalAlignment(SwingConstants.CENTER);
+
+        textPanel.add(lblTitle);
+        textPanel.add(lblMeta);
+
+        card.add(lblImg, BorderLayout.CENTER);
+        card.add(textPanel, BorderLayout.SOUTH);
+
+        // Interaction Clic
+        card.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                parent.afficherFicheMedia(m);
+            }
+        });
+
+        return card;
+    }
+}
