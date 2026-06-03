@@ -6,23 +6,17 @@ import factory.FactoryMedia;
 import vues.VuePrincipale;
 
 /**
- * Point d'entrée principal de l'application CineBox.
+ * Application CineBox.
  */
 public class Main {
 
     public static void main(String[] args) {
-        // 1. Activer le style moderne du système
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception e) {
-            System.out.println("[INFO] Look and Feel système non appliqué, utilisation de Swing standard.");
-        }
 
 // Initialise FactoryMedia
         System.out.println("[Initialisation des données FactoryMedia...]");
         FactoryMedia.initDonnees();
 
-// Lance l'interface
+// Lance l'interface et throw une exception si l'application ne se lance pas
         SwingUtilities.invokeLater(() -> {
             try {
                 VuePrincipale frame = new VuePrincipale();

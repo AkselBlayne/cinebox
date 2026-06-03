@@ -7,9 +7,10 @@ import cinebox.Media;
 
 /**
  * Fenêtre principale avec barre de navigation bordeaux 
+ * author{Oukil Celia}
  */
 public class VuePrincipale extends JFrame {
-
+	
     //couleurs
     public static final Color ROSE = new Color(161, 43, 66); // #A12B42 rose bordeaux
     public static final Color BACKGROUND = new Color(248, 245, 247); // #F8F5F7 fond clair
@@ -17,7 +18,8 @@ public class VuePrincipale extends JFrame {
     private CardLayout cardLayout;
     private JPanel panelContenu; // Zone dynamique qui affiche les écrans
 
-    // Les vues enfants de la vue principale
+// Les vues enfants de la vue principale : Meme mécanisme d'héritage que les classes abstraites mais n'est pas abstraite en elle meme: JPanel est une classe instanciable (différente des classes abstraites)
+    
     private VueCatalogueMedia vueCatalogue;
     private VueDetailMedia vueDetail;
 
@@ -28,7 +30,7 @@ public class VuePrincipale extends JFrame {
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
 
-        // --- 1. BARRE DE NAVIGATION 
+// --- 1. BARRE DE NAVIGATION 
         JPanel navbar = new JPanel(new BorderLayout());
         navbar.setBackground(ROSE);
         navbar.setPreferredSize(new Dimension(getWidth(), 65));
@@ -90,7 +92,7 @@ public class VuePrincipale extends JFrame {
         panelContenu.add(creerEcranPlaceholder("Accueil - Bienvenue sur CineBox !"), "ACCUEIL");
         panelContenu.add(creerEcranPlaceholder("Mes Listes "), "LISTES");
         panelContenu.add(creerEcranPlaceholder("Social / Abonnements "), "SOCIAL");
-        panelContenu.add(creerEcranPlaceholder("Mon Profil - Statistiques utilisateur"), "PROFIL");
+        panelContenu.add(creerEcranPlaceholder("Mon Profil"), "PROFIL");
 
         add(panelContenu, BorderLayout.CENTER);
 

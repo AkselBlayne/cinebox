@@ -21,8 +21,8 @@ public class VueCatalogueMedia extends JPanel {
     private JPanel panelGrille;
     private VuePrincipale parent;
 
-    public VueCatalogueMedia(VuePrincipale parent) {
-        this.parent = parent;
+    public VueCatalogueMedia(VuePrincipale parentFrame) {
+        this.parent = parentFrame;
 
         setLayout(new BorderLayout(20, 20));
         setBackground(VuePrincipale.BACKGROUND);
@@ -85,17 +85,18 @@ public class VueCatalogueMedia extends JPanel {
     private JPanel creerCarteMedia(Media m) {
         JPanel card = new JPanel();
         card.setLayout(new BorderLayout(5, 5));
-        card.setBackground(Color.WHITE); // Cartes blanches comme sur Penpot
+        card.setBackground(Color.WHITE); // Cartes blanches 
         card.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(new Color(230, 220, 225), 1),
             BorderFactory.createEmptyBorder(10, 10, 10, 10)
         ));
         card.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
-        int w = 180;
-        int h = 250;
+        int w = 250;
+        int h = 400;
 
-        // Affiche
+        //Parametres des affiches
+        
         JLabel lblImg = new JLabel();
         lblImg.setPreferredSize(new Dimension(w, h));
         lblImg.setOpaque(true);
@@ -106,6 +107,7 @@ public class VueCatalogueMedia extends JPanel {
         lblImg.setFont(new Font("Arial", Font.BOLD, 14));
 
         // infos texte
+        
         JPanel textPanel = new JPanel(new GridLayout(2, 1, 2, 2));
         textPanel.setOpaque(false);
 
@@ -115,13 +117,13 @@ public class VueCatalogueMedia extends JPanel {
         lblTitle.setHorizontalAlignment(SwingConstants.CENTER);
 
         String typeLabel = (m instanceof Film) ? "Film" : "Série";
-        JLabel lblMeta = new JLabel(String.format("★ %.1f  |  %s", m.getNoteMoyenne(), typeLabel));
-        lblMeta.setFont(new Font("Arial", Font.PLAIN, 12));
-        lblMeta.setForeground(new Color(130, 120, 125));
-        lblMeta.setHorizontalAlignment(SwingConstants.CENTER);
+        JLabel lblDetailMedia = new JLabel(String.format("★ %.1f  |  %s", m.getNoteMoyenne(), typeLabel));
+        lblDetailMedia.setFont(new Font("Arial", Font.PLAIN, 12));
+        lblDetailMedia.setForeground(new Color(130, 120, 125));
+        lblDetailMedia.setHorizontalAlignment(SwingConstants.CENTER);
 
         textPanel.add(lblTitle);
-        textPanel.add(lblMeta);
+        textPanel.add(lblDetailMedia);
 
         card.add(lblImg, BorderLayout.CENTER);
         card.add(textPanel, BorderLayout.SOUTH);

@@ -9,6 +9,7 @@ import cinebox.Serie;
 
 /**
  * Fiche détaillée bordeaux et blanche
+ * author{Oukil Celia}
  */
 public class VueDetailMedia extends JPanel {
 
@@ -30,6 +31,7 @@ public class VueDetailMedia extends JPanel {
         setBorder(new EmptyBorder(30, 30, 30, 30));
 
         // --- 1. EN-TÊTE : Titre et Bouton Retour ---
+        
         JPanel header = new JPanel(new BorderLayout());
         header.setOpaque(false);
 
@@ -92,7 +94,7 @@ public class VueDetailMedia extends JPanel {
 
         panelDouble.add(colGauche);
 
-        // --- COLONNE DROITE : Donner un avis (Bordeaux/Rose pâle) ---
+// --- COLONNE DROITE : Donner un avis (Bordeaux/Rose pâle) ---
         JPanel colDroite = new JPanel();
         colDroite.setLayout(new BoxLayout(colDroite, BoxLayout.Y_AXIS));
         colDroite.setBackground(new Color(250, 240, 243)); // Fond rose pale
@@ -130,6 +132,8 @@ public class VueDetailMedia extends JPanel {
         btnEnregistrer.setFont(new Font("Arial", Font.BOLD, 14));
         btnEnregistrer.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
+        //VerticalStrut => crée un composant invisible avec une valeur width fixe en parametre 
+        
         colDroite.add(lblAvisTitre);
         colDroite.add(Box.createVerticalStrut(25));
         colDroite.add(formNote);
@@ -140,8 +144,8 @@ public class VueDetailMedia extends JPanel {
         colDroite.add(Box.createVerticalStrut(25));
         colDroite.add(btnEnregistrer);
 
+        //ajout de la colonne de droite
         panelDouble.add(colDroite);
-
         add(panelDouble, BorderLayout.CENTER);
     }
 
