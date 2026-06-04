@@ -12,7 +12,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-// Initialise FactoryMedia
+
         System.out.println("[Initialisation des données FactoryMedia...]");
         FactoryMedia.initDonnees();
 

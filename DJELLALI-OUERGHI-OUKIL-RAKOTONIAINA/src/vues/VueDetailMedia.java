@@ -13,7 +13,7 @@ import cinebox.Serie;
  */
 public class VueDetailMedia extends JPanel {
 
-    private VuePrincipale parent;
+    private VuePrincipale parent; //vue parent des autres vues
     private JLabel lblTitre;
     private JLabel lblMeta;
     private JLabel lblNoteGlobal;
@@ -43,11 +43,12 @@ public class VueDetailMedia extends JPanel {
 
         add(header, BorderLayout.NORTH);
 
-        // --- 2. CONTENU PRINCIPAL : 2 Colonnes ---
+        // --- CONTENU PRINCIPAL : 2 Colonnes ---
+        
         JPanel panelDouble = new JPanel(new GridLayout(1, 2, 30, 0));
         panelDouble.setOpaque(false);
 
-        // --- COLONNE GAUCHE : Fiche technique du Média (Blanche) ---
+        // --- COLONNE DE GAUCHE : Fiche technique du Média (Blanche) ---
         JPanel colGauche = new JPanel();
         colGauche.setLayout(new BoxLayout(colGauche, BoxLayout.Y_AXIS));
         colGauche.setBackground(Color.WHITE);
@@ -55,10 +56,13 @@ public class VueDetailMedia extends JPanel {
             BorderFactory.createLineBorder(new Color(230, 220, 225), 1),
             BorderFactory.createEmptyBorder(25, 25, 25, 25)
         ));
-
+//titre du film
+        
         lblTitre = new JLabel("Titre du film");
         lblTitre.setFont(new Font("Arial", Font.BOLD, 26));
         lblTitre.setForeground(new Color(40, 40, 40));
+
+        //description/details des medias
 
         lblMeta = new JLabel("Réalisateur : -  |  Année : -  |  Genre : -");
         lblMeta.setFont(new Font("Arial", Font.ITALIC, 14));
@@ -67,7 +71,8 @@ public class VueDetailMedia extends JPanel {
         lblNoteGlobal = new JLabel("Note moyenne : - ★");
         lblNoteGlobal.setFont(new Font("Arial", Font.BOLD, 16));
         lblNoteGlobal.setForeground(new Color(220, 170, 0));
-
+//Synopsis
+        
         JLabel lblSynoTitle = new JLabel("Synopsis :");
         lblSynoTitle.setFont(new Font("Arial", Font.BOLD, 14));
 

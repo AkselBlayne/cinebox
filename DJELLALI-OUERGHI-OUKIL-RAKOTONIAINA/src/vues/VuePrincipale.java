@@ -42,13 +42,13 @@ public class VuePrincipale extends JFrame {
 //puis création du JLabel qui passe l'image redimensionnée
         
         JLabel lblLogo;
-        ImageIcon logoIcon = new ImageIcon("/images/cinebox-logo.png");      
+        ImageIcon logoIcon = new ImageIcon("./images/cinebox-logo.png");      
         Image imageScaled = logoIcon.getImage().getScaledInstance(130, 40, Image.SCALE_SMOOTH);        
         lblLogo = new JLabel(new ImageIcon(imageScaled));    
         navbar.add(lblLogo, BorderLayout.WEST);
  
             
-        // Ajout du JLabel'lblLogo' à gauche de la navbar (un JPanel)
+        // Ajout du JLabel'lblLogo' à gauche de la navbar (JPanel)
         
 
 //Navigation
@@ -88,7 +88,7 @@ public class VuePrincipale extends JFrame {
         panelContenu.add(vueCatalogue, "CATALOGUE");
         panelContenu.add(vueDetail, "DETAIL");
 
-        // Ecrans placeholder
+        // Ecrans placeholder -- a modifier en fonction des vues?
         panelContenu.add(creerEcranPlaceholder("Accueil - Bienvenue sur CineBox !"), "ACCUEIL");
         panelContenu.add(creerEcranPlaceholder("Mes Listes "), "LISTES");
         panelContenu.add(creerEcranPlaceholder("Social / Abonnements "), "SOCIAL");
@@ -111,8 +111,9 @@ public class VuePrincipale extends JFrame {
     }
 
     /**
-     * Crée un bouton de menu blanc.
+     * Crée les boutons sur la barre de navigation reliant aux autres pages
      */
+    
     private JButton creerBoutonMenu(String texte) {
         JButton btn = new JButton(texte);
         btn.setFont(new Font("Arial", Font.BOLD, 14));
@@ -125,7 +126,8 @@ public class VuePrincipale extends JFrame {
     }
 
     /**
-     * Crée un panneau simple avec un texte au milieu pour les onglets non programmés (placeholder).
+     * Crée un pannel simple avec un texte au milieu pour les onglets non programmés 
+     * (placeholder en attendant les images).
      */
     private JPanel creerEcranPlaceholder(String titre) {
         JPanel panel = new JPanel(new GridBagLayout());
@@ -138,7 +140,7 @@ public class VuePrincipale extends JFrame {
     }
 
     /**
-     * Affiche la fiche technique d'un média et bascule l'écran.
+     * Affiche la fiche détaillée d'un média et bascule sur un autre écran
      */
     public void afficherFicheMedia(Media m) {
         vueDetail.afficherMedia(m);
