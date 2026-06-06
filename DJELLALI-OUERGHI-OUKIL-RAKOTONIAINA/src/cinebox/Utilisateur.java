@@ -100,6 +100,11 @@ public class Utilisateur {
 		// TODO - implement Utilisateur.seDesabonner
 		this.abonnements.remove(u);
 	}
+	
+	@Override
+	public String toString() {
+	    return pseudo; 
+	}
 
 }
 //test

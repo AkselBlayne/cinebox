@@ -15,6 +15,7 @@ public class Main {
 
         System.out.println("[Initialisation des données FactoryMedia...]");
         FactoryMedia.initDonnees();
+        
 
 // Lance l'interface et throw une exception si l'application ne se lance pas
         SwingUtilities.invokeLater(() -> {
