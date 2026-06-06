@@ -8,8 +8,8 @@ import cinebox.Film;
 import cinebox.Serie;
 
 /**
- * Fiche détaillée bordeaux et blanche
- * author{Oukil Celia}
+ * Fiche détaillée du média.
+ * @author Oukil Celia
  */
 public class VueDetailMedia extends JPanel {
 
