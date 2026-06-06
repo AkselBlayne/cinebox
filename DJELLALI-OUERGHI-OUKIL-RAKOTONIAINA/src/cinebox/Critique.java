@@ -1,5 +1,6 @@
 package cinebox;
-public class Critique {
+import java.io.Serializable;
+public class Critique implements Serializable {
 
     // attributs
     private String commentaire;

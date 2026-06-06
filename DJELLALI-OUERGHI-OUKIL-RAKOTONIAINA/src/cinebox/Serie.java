@@ -2,9 +2,9 @@ package cinebox;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.Serializable;
 
-
-public class Serie extends Media {
+public class Serie extends Media implements Serializable {
 
     private int nbSaisons;
     private List<Episode> episodes; 

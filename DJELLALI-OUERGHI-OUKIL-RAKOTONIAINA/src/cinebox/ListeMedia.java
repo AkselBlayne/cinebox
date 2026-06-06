@@ -2,9 +2,9 @@ package cinebox;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.Serializable;
 
-
-public class ListeMedia {
+public class ListeMedia implements Serializable{
 
     // Attributs
     private String nomListe;

@@ -1,8 +1,9 @@
 package cinebox;
 import java.util.ArrayList;
 import java.util.List;
+import java.io.Serializable;
 
-public class Media {
+public class Media implements Serializable{
 	
 	//ATTRIBUTS
 	private String titre;

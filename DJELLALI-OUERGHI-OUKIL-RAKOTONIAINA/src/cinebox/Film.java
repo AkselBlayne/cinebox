@@ -1,5 +1,7 @@
 	package cinebox;
-public class Film extends Media {
+	import java.io.Serializable;
+	
+public class Film extends Media implements Serializable {
 
    //attributs
     private int dureeFilm; // Durée en minutes
