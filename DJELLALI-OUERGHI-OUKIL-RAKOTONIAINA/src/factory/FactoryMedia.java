@@ -10,6 +10,9 @@ public class FactoryMedia {
     private static List<Utilisateur> tousLesUtilisateurs = new ArrayList<>();
 
     public static void initDonnees() {
+		
+		tousLesMedias.clear();
+		tousLesUtilisateurs.clear();
 
         creerCatalogue();
         creerUtilisateurs();
