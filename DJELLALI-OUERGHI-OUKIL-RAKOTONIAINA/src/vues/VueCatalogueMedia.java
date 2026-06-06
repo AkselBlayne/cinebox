@@ -11,7 +11,7 @@ import cinebox.Serie;
 import factory.FactoryMedia;
 
 /**
- * Grille d'affiches de films avec barre de recherche 
+ * Grille d'affiches du catalogue.
  * @author Oukil Celia
  */
 public class VueCatalogueMedia extends JPanel {
@@ -28,7 +28,7 @@ public class VueCatalogueMedia extends JPanel {
         setBackground(VuePrincipale.BACKGROUND);
         setBorder(new EmptyBorder(25, 25, 25, 25));
 
-        // --- 1.Recherche
+        // Barre de recherche et filtres (en haut)
         JPanel panelNord = new JPanel(new BorderLayout());
         panelNord.setOpaque(false);
 
@@ -56,7 +56,7 @@ public class VueCatalogueMedia extends JPanel {
 
         add(panelNord, BorderLayout.NORTH);
 
-        // --- 2. Grille de cartes
+        // Grille pour les cartes de films
         panelGrille = new JPanel(new GridLayout(0, 4, 25, 25));
         panelGrille.setBackground(VuePrincipale.BACKGROUND);
 
@@ -70,9 +70,7 @@ public class VueCatalogueMedia extends JPanel {
         chargerCartesMedias();
     }
 
-    /**
-     * Parcourt la factory pour afficher les médias existants.
-     */
+    // Remplit la grille avec les medias de la factory
     public void chargerCartesMedias() {
         panelGrille.removeAll();
 
@@ -85,13 +83,11 @@ public class VueCatalogueMedia extends JPanel {
         panelGrille.repaint();
     }
 
-    /**
-     * Crée une carte graphique pour un média donné (Affiche + Titre + Note/Type).
-     */
+    // Cree un bloc visuel pour un film ou une serie
     private JPanel creerCarteMedia(Media m) {
         JPanel card = new JPanel();
         card.setLayout(new BorderLayout(5, 5));
-        card.setBackground(Color.WHITE); // Cartes blanches 
+        card.setBackground(Color.WHITE); 
         card.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(new Color(230, 220, 225), 1),
             BorderFactory.createEmptyBorder(10, 10, 10, 10)
@@ -101,29 +97,28 @@ public class VueCatalogueMedia extends JPanel {
         int w = 250;
         int h = 400;
 
-        // Paramètres de l'affiche
+        // Label pour l'affiche
         JLabel lblImg = new JLabel();
         lblImg.setPreferredSize(new Dimension(w, h));
         lblImg.setHorizontalAlignment(SwingConstants.CENTER);
         lblImg.setFont(new Font("Arial", Font.BOLD, 14));
 
-        // Tente de charger le fichier d'image [6]
+        // Chargement de l'image
         ImageIcon imageAffiche = chargerAfficheMedia(m.getTitre(), w, h);
 
         if (imageAffiche != null) {
-            // Si l'image est trouvée dans /images/, on l'affiche et n'affiche pas le fond rose
             lblImg.setIcon(imageAffiche);
             lblImg.setOpaque(false);
             lblImg.setText("");
         } else {
-            // Si le fichier image est introuvable, dessin du fond rose
+            // Affichage texte par defaut si pas d'image
             lblImg.setOpaque(true);
             lblImg.setBackground(VuePrincipale.ROSE);
             lblImg.setForeground(Color.WHITE);
             lblImg.setText("<html><center><b>" + m.getTitre() + "</b></center></html>");
         }
 
-        // Infos du film sous l'affiche
+        // Infos textuelles sous l'affiche (titre, note, type)
         JPanel textPanel = new JPanel(new GridLayout(2, 1, 2, 2));
         textPanel.setOpaque(false);
 
@@ -144,7 +139,7 @@ public class VueCatalogueMedia extends JPanel {
         card.add(lblImg, BorderLayout.CENTER);
         card.add(textPanel, BorderLayout.SOUTH);
 
-        // Interaction Clic
+        // Double-clic pour ouvrir les details
         card.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -155,25 +150,20 @@ public class VueCatalogueMedia extends JPanel {
         return card;
     }
 
-    /**
-     * Tente de charger et de redimensionner proprement le fichier d'image.
-     */
+    // Charge et redimensionne l'affiche .jpg
     private ImageIcon chargerAfficheMedia(String titre, int largeur, int hauteur) {
-        // Formate le titre pour correspondre au nom de fichier standard (ex: "Inception" -> "inception.jpg")
         String nomFichier = titre.toLowerCase()
                                  .replace(" ", "_")
                                  .replaceAll("[^a-z0-9_]", "") + ".jpg";
 
-        // Tente de récupérer la ressource du package images
         java.net.URL imgURL = getClass().getResource("/images/" + nomFichier);
 
         if (imgURL != null) {
             ImageIcon icon = new ImageIcon(imgURL);
-            // Redimensionne l'image aux dimensions de la carte en conservant un rendu net
             Image imageRedimensionnee = icon.getImage().getScaledInstance(largeur, hauteur, Image.SCALE_SMOOTH);
             return new ImageIcon(imageRedimensionnee);
         }
         
-        return null; // Retourne null si aucune image n'est trouvée
+        return null;
     }
 }
