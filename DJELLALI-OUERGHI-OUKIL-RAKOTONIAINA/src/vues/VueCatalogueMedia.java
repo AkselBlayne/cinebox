@@ -12,7 +12,7 @@ import factory.FactoryMedia;
 
 /**
  * Grille d'affiches de films avec barre de recherche 
- * author{Oukil Celia}
+ * @author Oukil Celia
  */
 public class VueCatalogueMedia extends JPanel {
 
@@ -70,6 +70,9 @@ public class VueCatalogueMedia extends JPanel {
         chargerCartesMedias();
     }
 
+    /**
+     * Parcourt la factory pour afficher les médias existants.
+     */
     public void chargerCartesMedias() {
         panelGrille.removeAll();
 
@@ -82,6 +85,9 @@ public class VueCatalogueMedia extends JPanel {
         panelGrille.repaint();
     }
 
+    /**
+     * Crée une carte graphique pour un média donné (Affiche + Titre + Note/Type).
+     */
     private JPanel creerCarteMedia(Media m) {
         JPanel card = new JPanel();
         card.setLayout(new BorderLayout(5, 5));
@@ -95,19 +101,29 @@ public class VueCatalogueMedia extends JPanel {
         int w = 250;
         int h = 400;
 
-        //Parametres des affiches
-        
+        // Paramètres de l'affiche
         JLabel lblImg = new JLabel();
         lblImg.setPreferredSize(new Dimension(w, h));
-        lblImg.setOpaque(true);
-        lblImg.setBackground(VuePrincipale.ROSE);
-        lblImg.setForeground(Color.WHITE);
         lblImg.setHorizontalAlignment(SwingConstants.CENTER);
-        lblImg.setText("<html><center><b>" + m.getTitre() + "</b></center></html>");
         lblImg.setFont(new Font("Arial", Font.BOLD, 14));
 
-        // infos texte
-        
+        // Tente de charger le fichier d'image [6]
+        ImageIcon imageAffiche = chargerAfficheMedia(m.getTitre(), w, h);
+
+        if (imageAffiche != null) {
+            // Si l'image est trouvée dans /images/, on l'affiche et n'affiche pas le fond rose
+            lblImg.setIcon(imageAffiche);
+            lblImg.setOpaque(false);
+            lblImg.setText("");
+        } else {
+            // Si le fichier image est introuvable, dessin du fond rose
+            lblImg.setOpaque(true);
+            lblImg.setBackground(VuePrincipale.ROSE);
+            lblImg.setForeground(Color.WHITE);
+            lblImg.setText("<html><center><b>" + m.getTitre() + "</b></center></html>");
+        }
+
+        // Infos du film sous l'affiche
         JPanel textPanel = new JPanel(new GridLayout(2, 1, 2, 2));
         textPanel.setOpaque(false);
 
@@ -137,5 +153,27 @@ public class VueCatalogueMedia extends JPanel {
         });
 
         return card;
+    }
+
+    /**
+     * Tente de charger et de redimensionner proprement le fichier d'image.
+     */
+    private ImageIcon chargerAfficheMedia(String titre, int largeur, int hauteur) {
+        // Formate le titre pour correspondre au nom de fichier standard (ex: "Inception" -> "inception.jpg")
+        String nomFichier = titre.toLowerCase()
+                                 .replace(" ", "_")
+                                 .replaceAll("[^a-z0-9_]", "") + ".jpg";
+
+        // Tente de récupérer la ressource du package images
+        java.net.URL imgURL = getClass().getResource("/images/" + nomFichier);
+
+        if (imgURL != null) {
+            ImageIcon icon = new ImageIcon(imgURL);
+            // Redimensionne l'image aux dimensions de la carte en conservant un rendu net
+            Image imageRedimensionnee = icon.getImage().getScaledInstance(largeur, hauteur, Image.SCALE_SMOOTH);
+            return new ImageIcon(imageRedimensionnee);
+        }
+        
+        return null; // Retourne null si aucune image n'est trouvée
     }
 }
