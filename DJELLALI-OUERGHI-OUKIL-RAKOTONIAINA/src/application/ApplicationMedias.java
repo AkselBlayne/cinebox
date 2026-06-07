@@ -1,22 +1,19 @@
-package main;
+package application;
 
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
-import factory.FactoryMedia;
+import modeles.FactoryMedia;
 import vues.VuePrincipale;
 
 /**
- * Application CineBox.
+ * Début du programme de l'application CineBox.
+ * @author Rakotoniaina Anjaratiana
  */
-public class Main {
-
+public class ApplicationMedias {
     public static void main(String[] args) {
-
-
         System.out.println("[Initialisation des données FactoryMedia...]");
         FactoryMedia.initDonnees();
-        
-
+    
 // Lance l'interface et throw une exception si l'application ne se lance pas
         SwingUtilities.invokeLater(() -> {
             try {

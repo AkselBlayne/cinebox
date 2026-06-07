@@ -1,11 +1,11 @@
 package vues;
 
-import cinebox.Utilisateur;
-import factory.FactoryMedia;
+import modeles.Utilisateur;
+import modeles.FactoryMedia;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
-import cinebox.Media;
+import modeles.Media;
 import java.awt.CardLayout;
 
 /**
@@ -28,9 +28,6 @@ public class VuePrincipale extends JFrame {
     private VueDetailMedia vueDetail;
 
     public VuePrincipale() {
-        // Init de la base de donnees
-        FactoryMedia.initDonnees();
-
         setTitle("CineBox");
         setSize(1100, 750);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -186,6 +183,10 @@ public class VuePrincipale extends JFrame {
     }
 
     // Methode appelee par les autres pour afficher un detail
+    public Utilisateur getUtilisateurCourant() {
+        return utilisateurCourant;
+    }
+
     public void afficherFicheMedia(Media m) {
         vueDetail.afficherMedia(m);
         cardLayout.show(panelContenu, "DETAIL");

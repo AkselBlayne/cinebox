@@ -5,10 +5,10 @@ import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import cinebox.Media;
-import cinebox.Film;
-import cinebox.Serie;
-import factory.FactoryMedia;
+import modeles.Media;
+import modeles.Film;
+import modeles.Serie;
+import modeles.FactoryMedia;
 
 /**
  * Grille d'affiches du catalogue.
@@ -40,8 +40,9 @@ public class VueCatalogueMedia extends JPanel {
         JPanel panelFiltres = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         panelFiltres.setOpaque(false);
 
-        tfRecherche = new JTextField(" Rechercher un titre...", 22);
+        tfRecherche = new JTextField(22);
         tfRecherche.setFont(new Font("Arial", Font.PLAIN, 14));
+        tfRecherche.setToolTipText("Rechercher un titre...");
         tfRecherche.setPreferredSize(new Dimension(200, 32));
         tfRecherche.setBorder(BorderFactory.createLineBorder(new Color(220, 210, 215), 1));
 
@@ -55,6 +56,9 @@ public class VueCatalogueMedia extends JPanel {
         panelNord.add(panelFiltres, BorderLayout.EAST);
 
         add(panelNord, BorderLayout.NORTH);
+
+        tfRecherche.addActionListener(e -> filtrerMedias());
+        comboType.addActionListener(e -> filtrerMedias());
 
         // Grille pour les cartes de films
         panelGrille = new JPanel(new GridLayout(0, 4, 25, 25));
@@ -77,6 +81,27 @@ public class VueCatalogueMedia extends JPanel {
         for (Media m : FactoryMedia.getTousLesMedias()) {
             JPanel card = creerCarteMedia(m);
             panelGrille.add(card);
+        }
+
+        panelGrille.revalidate();
+        panelGrille.repaint();
+    }
+
+    private void filtrerMedias() {
+        String recherche = tfRecherche.getText().trim().toLowerCase();
+        String filtreType = (String) comboType.getSelectedItem();
+
+        panelGrille.removeAll();
+        for (Media m : FactoryMedia.getTousLesMedias()) {
+            boolean correspondType = filtreType == null || filtreType.equals("Tous les médias")
+                    || (filtreType.equals("Films") && m instanceof Film)
+                    || (filtreType.equals("Séries") && m instanceof Serie);
+
+            boolean correspondTexte = recherche.isEmpty() || m.getTitre().toLowerCase().contains(recherche);
+
+            if (correspondType && correspondTexte) {
+                panelGrille.add(creerCarteMedia(m));
+            }
         }
 
         panelGrille.revalidate();

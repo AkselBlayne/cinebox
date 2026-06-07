@@ -3,9 +3,14 @@ package vues;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
-import cinebox.Media;
-import cinebox.Film;
-import cinebox.Serie;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import controleurs.ControleurRetourCatalogue;
+import modeles.Critique;
+import modeles.Media;
+import modeles.Film;
+import modeles.Serie;
+import modeles.Utilisateur;
 
 /**
  * Fiche détaillée du média.
@@ -13,7 +18,9 @@ import cinebox.Serie;
  */
 public class VueDetailMedia extends JPanel {
 
-    private VuePrincipale parent; //vue parent des autres vues
+    private VuePrincipale parent; // vue parent des autres vues
+    private Utilisateur utilisateurCourant;
+    private Media mediaCourant;
     private JLabel lblTitre;
     private JLabel lblMeta;
     private JLabel lblNoteGlobal;
@@ -25,6 +32,7 @@ public class VueDetailMedia extends JPanel {
 
     public VueDetailMedia(VuePrincipale parentFrame) {
         this.parent = parentFrame;
+        this.utilisateurCourant = parentFrame.getUtilisateurCourant();
 
         setLayout(new BorderLayout(25, 25));
         setBackground(VuePrincipale.BACKGROUND);
@@ -38,7 +46,7 @@ public class VueDetailMedia extends JPanel {
         btnRetour = new JButton("← Retour au catalogue");
         btnRetour.setFont(new Font("Arial", Font.BOLD, 13));
         btnRetour.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        btnRetour.addActionListener(e -> parent.retournerAuCatalogue());
+        btnRetour.addActionListener(new ControleurRetourCatalogue(parent));
         header.add(btnRetour, BorderLayout.WEST);
 
         add(header, BorderLayout.NORTH);
@@ -136,6 +144,27 @@ public class VueDetailMedia extends JPanel {
         btnEnregistrer.setFocusPainted(false);
         btnEnregistrer.setFont(new Font("Arial", Font.BOLD, 14));
         btnEnregistrer.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btnEnregistrer.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (mediaCourant == null) {
+                    return;
+                }
+
+                int note = (Integer) comboVote.getSelectedItem();
+                try {
+                    mediaCourant.ajouterNote(note);
+                    String commentaire = taAvis.getText().trim();
+                    if (!commentaire.isEmpty() && utilisateurCourant != null) {
+                        mediaCourant.ajouterCritique(new Critique(note, commentaire, utilisateurCourant, mediaCourant));
+                    }
+                    lblNoteGlobal.setText(String.format("Note globale : %.1f / 5 ★", mediaCourant.getNoteMoyenne()));
+                    JOptionPane.showMessageDialog(VueDetailMedia.this, "Votre avis a bien été enregistré.", "Avis enregistré", JOptionPane.INFORMATION_MESSAGE);
+                } catch (IllegalArgumentException ex) {
+                    JOptionPane.showMessageDialog(VueDetailMedia.this, ex.getMessage(), "Erreur de note", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
 
         //VerticalStrut => crée un composant invisible avec une valeur width fixe en parametre 
         
@@ -160,6 +189,7 @@ public class VueDetailMedia extends JPanel {
     public void afficherMedia(Media m) {
         if (m == null) return;
 
+        this.mediaCourant = m;
         lblTitre.setText(m.getTitre());
         taSynopsis.setText(m.getSynopsis());
         lblNoteGlobal.setText(String.format("Note globale : %.1f / 5 ★", m.getNoteMoyenne()));

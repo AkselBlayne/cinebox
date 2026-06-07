@@ -1,20 +1,23 @@
-package cinebox;
+package modeles;
 import java.util.ArrayList;
 import java.util.List;
 import java.io.Serializable;
 
-public class Media implements Serializable{
-	
-	//ATTRIBUTS
-	private String titre;
-	private String synopsis;
-	private String genre;
-	private int annee;
-	private String realisateur;
-	private double noteMoyenne;
-	private List<Double> notes = new ArrayList<>();
-	
-	//Constructeur
+public abstract class Media implements Serializable, Evaluable {
+
+    private static final long serialVersionUID = 1L;
+
+    //ATTRIBUTS
+    private String titre;
+    private String synopsis;
+    private String genre;
+    private int annee;
+    private String realisateur;
+    private double noteMoyenne;
+    private List<Double> notes = new ArrayList<>();
+    private List<Critique> critiques = new ArrayList<>();
+
+    //Constructeur
 	
 	public Media(String titre, int annee, String realisateur, String genre, String synopsis) {
 	    this.titre = titre;        
@@ -93,15 +96,13 @@ public class Media implements Serializable{
 	
 	//Ajouter Note
 	public void ajouterNote(double note) {
-		this.notes.add(note);//ajoute une note à la liste des notes 
-		actualiserNoteMoyenne();//met à jour la note moyenne
-		   
-			if (note < 0 || note > 5) { // ajout de la condition pour test
-		        throw new IllegalArgumentException("Note invalide");  
-		   
+		if (note < 0 || note > 5) {
+			throw new IllegalArgumentException("Note invalide");
 		}
+		this.notes.add(note);
+		actualiserNoteMoyenne();
 	}
-	
+
 	//Moyenne Note
 	public double calculMoyenneNotes() {
 		double moy;
@@ -122,5 +123,14 @@ public class Media implements Serializable{
 		
 		return moy;
 	}
-	
-}
+
+    public void ajouterCritique(Critique critique) {
+        if (critique != null) {
+            this.critiques.add(critique);
+        }
+    }
+
+    public List<Critique> getCritiques() {
+        return new ArrayList<>(critiques);
+    }
+

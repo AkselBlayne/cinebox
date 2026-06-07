@@ -1,4 +1,4 @@
-package cinebox;
+package modeles;
 
 import java.io.Serializable;
 import java.util.List;
@@ -6,13 +6,15 @@ import java.util.ArrayList;
 
 public class Utilisateur implements Serializable {
 
-	private String pseudo;
-	private String mail;
-	private String photoProfil;
-	private int nbFilmsVus;
-	private int nbSeriesVues;
-	private List<ListeMedia> mesListes;
-	private List<Utilisateur> abonnements;
+    private static final long serialVersionUID = 1L;
+
+    private String pseudo;
+    private String mail;
+    private String photoProfil;
+    private int nbFilmsVus;
+    private int nbSeriesVues;
+    private List<ListeMedia> mesListes;
+    private List<Utilisateur> abonnements;
 	
 
 	public Utilisateur(String pseudo, String mail) {
@@ -21,17 +23,8 @@ public class Utilisateur implements Serializable {
 		this.photoProfil = "";
 		this.nbFilmsVus = 0;
 		this.nbSeriesVues = 0;
-		this.abonnements = new ArrayList<>(); 
-		this.mesListes = new ArrayList<>();
-
-		this.mesListes = new ArrayList<ListeMedia>();
-		this.abonnements = new ArrayList<Utilisateur>();
-	}
-
-	public String getPseudo() {
-		return this.pseudo;
-	}
-
+        this.abonnements = new ArrayList<>();
+        this.mesListes = new ArrayList<>();
 	
 	public void setPseudo(String pseudo) {
 		this.pseudo = pseudo;
