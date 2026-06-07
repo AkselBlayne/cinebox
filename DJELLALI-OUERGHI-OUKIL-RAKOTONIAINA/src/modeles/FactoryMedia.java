@@ -1,22 +1,33 @@
-package factory;
+package modeles;
 
-import cinebox.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.io.*;
 
+/**
+ * Factory de données de l'application CineBox.
+ * Elle initialise le catalogue, les utilisateurs et gère la persistance.
+ * @author Rakotoniaina Anjaratiana
+ */
 public class FactoryMedia {
 
+    private static final String DATA_FILE = "cinebox.dat";
     private static List<Media> tousLesMedias = new ArrayList<>();
     private static List<Utilisateur> tousLesUtilisateurs = new ArrayList<>();
 
     public static void initDonnees() {
-		
-		tousLesMedias.clear();
-		tousLesUtilisateurs.clear();
+        if (chargerDonnees()) {
+            System.out.println("[Factory] Données chargées depuis le disque.");
+            return;
+        }
+
+        tousLesMedias.clear();
+        tousLesUtilisateurs.clear();
 
         creerCatalogue();
         creerUtilisateurs();
         interactions();
+        sauvegarderDonnees();
     }
 
     private static void creerCatalogue() {
@@ -44,6 +55,9 @@ public class FactoryMedia {
         Utilisateur u1 = new Utilisateur("Léa_Millet", "lea@mail.com");
         Utilisateur u2 = new Utilisateur("Thomas_Darle", "thomas@mail.com");
 
+        u1.getMesListes().add(new ListeMedia("Films à voir", true));
+        u2.getMesListes().add(new ListeMedia("Séries à suivre", true));
+
         tousLesUtilisateurs.add(u1);
         tousLesUtilisateurs.add(u2);
     }
@@ -55,19 +69,52 @@ public class FactoryMedia {
             return;
         }
 
-        Utilisateur thomas = tousLesUtilisateurs.get(0);
-        Utilisateur lea = tousLesUtilisateurs.get(1);
-
+        Utilisateur lea = tousLesUtilisateurs.get(0);
+        Utilisateur thomas = tousLesUtilisateurs.get(1);
         Media film1 = tousLesMedias.get(0);
 
         thomas.sAbonner(lea);
 
-        if (!thomas.getMesListes().isEmpty()) {
-            ListeMedia maListeVus = thomas.getMesListes().get(0);
-            maListeVus.ajouterMedia(film1);
+        if (thomas.getMesListes().isEmpty()) {
+            thomas.getMesListes().add(new ListeMedia("Mes listes", true));
         }
 
+        ListeMedia maListeVus = thomas.getMesListes().get(0);
+        maListeVus.ajouterMedia(film1);
+
         film1.getNoteMoyenne();
+    }
+
+    private static void sauvegarderDonnees() {
+        Donnees donnees = new Donnees(tousLesMedias, tousLesUtilisateurs);
+        if (GestionnairePersistance.sauvegarder(DATA_FILE, donnees)) {
+            System.out.println("[Factory] Données sauvegardées dans " + DATA_FILE + ".");
+        } else {
+            System.err.println("[Factory] Échec de la sauvegarde des données.");
+        }
+    }
+
+    private static boolean chargerDonnees() {
+        Object objet = GestionnairePersistance.charger(DATA_FILE);
+        if (!(objet instanceof Donnees)) {
+            return false;
+        }
+
+        Donnees donnees = (Donnees) objet;
+        tousLesMedias = donnees.medias;
+        tousLesUtilisateurs = donnees.utilisateurs;
+        return true;
+    }
+
+    private static class Donnees implements Serializable {
+        private static final long serialVersionUID = 1L;
+        private final List<Media> medias;
+        private final List<Utilisateur> utilisateurs;
+
+        public Donnees(List<Media> medias, List<Utilisateur> utilisateurs) {
+            this.medias = medias;
+            this.utilisateurs = utilisateurs;
+        }
     }
 
     public static List<Media> getTousLesMedias() {

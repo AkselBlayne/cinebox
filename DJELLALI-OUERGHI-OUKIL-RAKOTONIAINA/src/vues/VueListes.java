@@ -3,9 +3,16 @@ package vues;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
-import cinebox.*;
+import controleurs.ControleurCreationListe;
+import controleurs.ControleurSuppressionMedia;
+import modeles.*;
 
-public class VueListes extends JPanel {
+/**
+ * Affichage et gestion des listes de médias pour l'utilisateur.
+ * @author Djellali Leïla
+ */
+
+public class VueListes extends JPanel implements ObservateurListe {
 	
 
     private Utilisateur utilisateurCourant;
@@ -27,7 +34,10 @@ public class VueListes extends JPanel {
 
         // pannel de gauche pour ttes les listes creees
         modelListes = new DefaultListModel<>();
-        for (ListeMedia l : user.getMesListes()) {modelListes.addElement(l);}
+        for (ListeMedia l : user.getMesListes()) {
+            modelListes.addElement(l);
+            l.ajouterObservateur(this);
+        }
 
         jListListes = new JList<>(modelListes);
         JScrollPane scrollListes = new JScrollPane(jListListes);
@@ -57,41 +67,46 @@ public class VueListes extends JPanel {
 
         add(split, BorderLayout.CENTER);
 
-        //EVENEMENTS (3 TYPES PARMI LES 4)
-
-        // classe anonyme
+        // Événements : classe anonyme, lambda et contrôleur externe
         jListListes.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
-           
             public void valueChanged(javax.swing.event.ListSelectionEvent e) {
                 if (!e.getValueIsAdjusting()) {
-                    afficherContenuListe(jListListes.getSelectedValue());    } }
+                    afficherContenuListe(jListListes.getSelectedValue());
+                }
+            }
         });
 
-        //  LAMBDA
-        btnSupprimerMedia.addActionListener(e -> {
-            ListeMedia liste = jListListes.getSelectedValue();
-            Media m = jListContenu.getSelectedValue();
-
-            if (liste != null && m != null) {
-                liste.supprimerMedia(m);
-                afficherContenuListe(liste); }
-        });
-
-       
-        btnCreerListe.addActionListener(new EcouteurCreationListe()); }
-
-    // classe imbriquee
-    private class EcouteurCreationListe implements java.awt.event.ActionListener {
- public void actionPerformed(java.awt.event.ActionEvent e) {
-            new VueCreationListe(VueListes.this, utilisateurCourant);}  }
+        btnSupprimerMedia.addActionListener(e -> supprimerMediaSelectionnee());
+        btnCreerListe.addActionListener(new ControleurCreationListe(this, utilisateurCourant));
+    }
 
     public void ajouterListe(ListeMedia liste) {
-        modelListes.addElement(liste); }
+        modelListes.addElement(liste);
+        liste.ajouterObservateur(this);
+    }
+
+    public void listeModifiee(ListeMedia liste) {
+        if (liste != null && jListListes.getSelectedValue() == liste) {
+            afficherContenuListe(liste);
+        }
+    }
+
+    public void supprimerMediaSelectionnee() {
+        ListeMedia liste = jListListes.getSelectedValue();
+        Media m = jListContenu.getSelectedValue();
+
+        if (liste != null && m != null) {
+            liste.supprimerMedia(m);
+            afficherContenuListe(liste);
+        }
+    }
 
     private void afficherContenuListe(ListeMedia liste) {
         modelContenu.clear();
         if (liste == null) return;
 
         for (Media m : liste.getContenu()) {
-          modelContenu.addElement(m); }}
+            modelContenu.addElement(m);
+        }
+    }
 }

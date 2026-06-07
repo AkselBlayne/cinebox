@@ -1,10 +1,12 @@
-package cinebox;
+package modeles;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.io.Serializable;
 
 public class Serie extends Media implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private int nbSaisons;
     private List<Episode> episodes; 
@@ -33,8 +35,8 @@ public class Serie extends Media implements Serializable {
     }
 
     //Methode héritée de media
+    @Override
     public void calculMoyenneScore() {
-        
         System.out.println("Calcul du score pour la série : " + getTitre());
     }
 

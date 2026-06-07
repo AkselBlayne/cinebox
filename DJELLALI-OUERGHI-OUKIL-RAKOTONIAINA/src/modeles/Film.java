@@ -1,9 +1,11 @@
-	package cinebox;
+package modeles;
 	import java.io.Serializable;
 	
 public class Film extends Media implements Serializable {
 
-   //attributs
+    private static final long serialVersionUID = 1L;
+
+    //attributs
     private int dureeFilm; // Durée en minutes
 
     // constructeur
@@ -15,9 +17,8 @@ public class Film extends Media implements Serializable {
     }
 
     //methode abstraite de media
-    
+    @Override
     public void calculMoyenneScore() {
-     
         System.out.println("Calcul du score moyen pour le film : " + getTitre());
     }
 

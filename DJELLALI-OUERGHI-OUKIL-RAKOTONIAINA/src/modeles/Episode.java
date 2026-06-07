@@ -1,6 +1,8 @@
-package cinebox;
+package modeles;
 import java.io.Serializable;
 public class Episode implements Serializable{
+
+    private static final long serialVersionUID = 1L;
     
     private int nbSaison;
     private int nbEp;
