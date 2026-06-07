@@ -41,4 +41,3 @@ public class VueCreationListe extends JDialog {
         setVisible(true);
     }
 }
-}
