@@ -133,4 +133,8 @@ public abstract class Media implements Serializable, Evaluable {
     public List<Critique> getCritiques() {
         return new ArrayList<>(critiques);
     }
+    
+
+    public abstract void calculMoyenneScore();
+
 }
