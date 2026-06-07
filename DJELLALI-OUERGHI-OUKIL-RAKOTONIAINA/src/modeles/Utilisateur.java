@@ -25,7 +25,10 @@ public class Utilisateur implements Serializable {
 		this.nbSeriesVues = 0;
         this.abonnements = new ArrayList<>();
         this.mesListes = new ArrayList<>();
-	
+	}
+
+	public String getPseudo() { return this.pseudo; }
+
 	public void setPseudo(String pseudo) {
 		this.pseudo = pseudo;
 	}
@@ -100,4 +103,3 @@ public class Utilisateur implements Serializable {
 	}
 
 }
-//test
