@@ -1,15 +1,20 @@
-package cinebox;
+package modeles;
 import java.io.Serializable;
+
+/*
+ * Ajouté le Serializable
+ */
+
 public class Critique implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     // attributs
     private String commentaire;
-    private int nbEtoiles; // Doit être entre 1 et 5
+    private int nbEtoiles; // entre 1 et 5
     private Utilisateur auteur;
     private Media media;
 
     //constructeur
-    
     public Critique(int nbEtoiles, String commentaire, Utilisateur auteur, Media media) {
         this.nbEtoiles = nbEtoiles;
         this.commentaire = commentaire;
@@ -43,7 +48,6 @@ public class Critique implements Serializable {
     public void setMedia(Media media) { this.media = media; }
 
     // methode toString()
-   
     public String toString() {
         return auteur.getPseudo() + " a noté " + media.getTitre() + " : " + nbEtoiles + "★";
     }
